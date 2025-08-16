@@ -1,6 +1,14 @@
 from loguru import logger
 from functools import wraps
 
+logger.add(
+    'info.log',
+    format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {module}:{function}:{line} - {message}",
+    level="INFO",
+    rotation="10 MB",
+    retention="30 days"
+)
+logger.info("***** Logging has started *****")
 
 def log(func):
     """
